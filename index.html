@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TaskDay — Your Daily To-Do</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <div id="app"></div>
+
+    <!-- Login View -->
+    <template id="tpl-login">
+        <main class="auth-wrap">
+            <div class="auth-card">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <h1>TaskDay</h1>
+                </div>
+                <p class="auth-subtitle">Welcome back. Let's get things done.</p>
+
+                <form id="login-form" class="auth-form" novalidate>
+                    <label class="field">
+                        <span>Username</span>
+                        <input type="text" name="username" autocomplete="username" required />
+                    </label>
+                    <label class="field">
+                        <span>Password</span>
+                        <input type="password" name="password" autocomplete="current-password" required />
+                    </label>
+                    <p class="form-error" data-error></p>
+                    <button type="submit" class="btn btn-primary">Log in</button>
+                </form>
+
+                <p class="auth-switch">
+                    Don't have an account?
+                    <a href="#" data-nav="register">Create one</a>
+                </p>
+            </div>
+            <div class="auth-decor">
+                <div class="decor-card decor-card-1">
+                    <div class="dot"></div><span>Plan your day</span>
+                </div>
+                <div class="decor-card decor-card-2">
+                    <div class="dot done"></div><span>Tick off tasks</span>
+                </div>
+                <div class="decor-card decor-card-3">
+                    <div class="dot"></div><span>Stay focused</span>
+                </div>
+            </div>
+        </main>
+    </template>
+
+    <!-- Register View -->
+    <template id="tpl-register">
+        <main class="auth-wrap">
+            <div class="auth-card">
+                <div class="brand">
+                    <div class="brand-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <h1>TaskDay</h1>
+                </div>
+                <p class="auth-subtitle">Create your account to start planning.</p>
+
+                <form id="register-form" class="auth-form" novalidate>
+                    <label class="field">
+                        <span>Username</span>
+                        <input type="text" name="username" autocomplete="username" minlength="3" required />
+                    </label>
+                    <label class="field">
+                        <span>Password</span>
+                        <input type="password" name="password" autocomplete="new-password" minlength="6" required />
+                    </label>
+                    <label class="field">
+                        <span>Confirm password</span>
+                        <input type="password" name="confirm" autocomplete="new-password" minlength="6" required />
+                    </label>
+                    <p class="form-error" data-error></p>
+                    <button type="submit" class="btn btn-primary">Create account</button>
+                </form>
+
+                <p class="auth-switch">
+                    Already have an account?
+                    <a href="#" data-nav="login">Log in</a>
+                </p>
+            </div>
+            <div class="auth-decor">
+                <div class="decor-card decor-card-1">
+                    <div class="dot"></div><span>Plan your day</span>
+                </div>
+                <div class="decor-card decor-card-2">
+                    <div class="dot done"></div><span>Tick off tasks</span>
+                </div>
+                <div class="decor-card decor-card-3">
+                    <div class="dot"></div><span>Stay focused</span>
+                </div>
+            </div>
+        </main>
+    </template>
+
+    <!-- App View -->
+    <template id="tpl-app">
+        <header class="app-header">
+            <div class="brand small">
+                <div class="brand-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                </div>
+                <h1>TaskDay</h1>
+            </div>
+            <div class="header-right">
+                <span class="user-chip">
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span data-username></span>
+                </span>
+                <button id="logout-btn" class="btn btn-ghost">Log out</button>
+            </div>
+        </header>
+
+        <main class="app-main">
+            <section class="day-picker">
+                <button class="icon-btn" data-day-shift="-1" title="Previous day" aria-label="Previous day">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </button>
+                <div class="day-display">
+                    <input type="date" id="task-date" />
+                    <div class="day-label">
+                        <span class="weekday" data-weekday></span>
+                        <span class="full-date" data-fulldate></span>
+                    </div>
+                    <button class="btn btn-ghost btn-sm" id="today-btn">Today</button>
+                </div>
+                <button class="icon-btn" data-day-shift="1" title="Next day" aria-label="Next day">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </button>
+            </section>
+
+            <section class="progress-card">
+                <div class="progress-info">
+                    <h2 data-progress-title>Your day</h2>
+                    <p data-progress-subtitle>No tasks yet</p>
+                </div>
+                <div class="progress-ring">
+                    <svg viewBox="0 0 60 60" width="60" height="60">
+                        <circle cx="30" cy="30" r="26" class="ring-bg"></circle>
+                        <circle cx="30" cy="30" r="26" class="ring-fg" data-ring></circle>
+                    </svg>
+                    <span class="ring-text" data-ring-text>0%</span>
+                </div>
+            </section>
+
+            <form id="add-task-form" class="add-task">
+                <input type="text" name="title" placeholder="Add a task for this day..." maxlength="200" autocomplete="off" required />
+                <button type="submit" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    Add
+                </button>
+            </form>
+
+            <ul id="task-list" class="task-list"></ul>
+
+            <div id="empty-state" class="empty-state hidden">
+                <div class="empty-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                </div>
+                <h3>Nothing planned for this day</h3>
+                <p>Add your first task above and start ticking things off.</p>
+            </div>
+        </main>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>

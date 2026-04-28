@@ -1,0 +1,19 @@
+{
+    "name": "taskday",
+    "version": "1.0.0",
+    "private": true,
+    "description": "TaskDay — a per-user daily to-do app with Node.js + SQLite backend",
+    "main": "server.js",
+    "scripts": {
+        "start": "node --experimental-sqlite server.js",
+        "dev": "node --watch --experimental-sqlite server.js"
+    },
+    "dependencies": {
+        "bcryptjs": "^3.0.3",
+        "cookie-parser": "^1.4.7",
+        "express": "^5.2.1"
+    },
+    "engines": {
+        "node": ">=22.5.0"
+    }
+}
